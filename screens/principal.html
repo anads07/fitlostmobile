@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Achados & Perdidos | FitLost</title>
+    <link rel="stylesheet" href="../estilos/principal.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="main-content">
+        <header class="main-header">
+            <img src="../assets/logo.png" alt="Logo FitLost" class="logo">
+            <div class="search-and-filter-container">
+                <div class="search-container">
+                    <img src="../assets/search.png" alt="Ícone de Pesquisa" class="search-icon">
+                    <input type="text" id="searchInput" placeholder="Buscar itens...">
+                </div>
+                <div class="filter-container">
+                    <button class="filter-btn active" data-filter="all">TODOS</button>
+                    <button class="filter-btn" data-filter="LOST">PERDIDOS</button>
+                    <button class="filter-btn" data-filter="FOUND">ACHADOS</button>
+                </div>
+            </div>
+        </header>
+
+        <section class="items-grid" id="itemsGrid">
+            </section>
+
+        <button class="add-item-btn" id="addItemBtn">
+            <img src="../assets/add.png" alt="Adicionar Item">
+        </button>
+    </div>
+
+    <div id="detailsModal" class="modal">
+        <div class="modal-content details-content">
+            <div class="modal-header">
+                <button class="edit-btn" id="editItemBtn">
+                    <img src="../assets/edicao.png" alt="Editar">
+                </button>
+                <span class="close-btn" id="closeDetailsModal">&times;</span>
+            </div>
+            <div class="details-body">
+                <img src="" alt="Imagem do Item" class="details-image" id="detailsImage">
+                <h3 class="details-title" id="detailsTitle"></h3>
+                <p class="details-description" id="detailsDescription"></p>
+                <button class="btn-claim" id="claimItemBtn">PERTENCE A MIM</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="formModal" class="modal">
+        <div class="modal-content form-content">
+            <span class="close-btn" id="closeFormModal">&times;</span>
+            <h3 class="form-title" id="formTitle"></h3>
+            <form id="itemForm">
+                <div class="form-group">
+                    <label for="itemPhoto" class="photo-label" id="photoLabel">
+                        <img src="../assets/camera.png" alt="Adicionar Foto" class="add-photo-icon">
+                    </label>
+                    <input type="file" id="itemPhoto" name="photo" accept="image/*" style="display: none;">
+                </div>
+                <div class="form-group">
+                    <label for="itemName">TÍTULO</label>
+                    <input type="text" id="itemName" name="name">
+                </div>
+                <div class="form-group">
+                    <label for="itemDescription">DESCRIÇÃO</label>
+                    <textarea id="itemDescription" name="description"></textarea>
+                </div>
+                <button type="submit" class="btn-submit" id="submitBtn"></button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/principal.js"></script>
+</body>
+</html>
